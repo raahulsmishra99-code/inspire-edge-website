@@ -7,8 +7,9 @@ export const company = {
 };
 
 export const navigation = [
-  { href: '#home', label: 'Home' },
-  { href: '#services', label: 'Services' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
+  { href: '/how-we-work', label: 'How We Work' },
+  { href: '/contact', label: 'Contact' },
 ];

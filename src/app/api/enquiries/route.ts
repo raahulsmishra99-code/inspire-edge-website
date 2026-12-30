@@ -3,6 +3,7 @@ import { resolveMx } from 'node:dns/promises';
 import { company } from '@/lib/company';
 import { enquiryLimits } from '@/lib/enquiries';
 import { getEmailSettings } from '@/lib/email';
+import { getService } from '@/lib/service-catalog';
 
 export const runtime = 'nodejs';
 const maximumBodyBytes = 16_384;
@@ -51,6 +52,10 @@ export async function POST(request: Request) {
       organisation === null || /[\r\n]/.test(organisation) || !message) {
     return error('Enter a name, a valid email address and a message.', 400);
   }
+  const service = typeof fields.service === 'string' ? getService(fields.service) : undefined;
+  if (fields.service !== undefined && fields.service !== '' && !service) {
+    return error('Choose a listed service or select General enquiry.', 400);
+  }
   const settings = getEmailSettings();
   if (!settings) return error(unavailable, 503);
 
@@ -69,6 +74,7 @@ export async function POST(request: Request) {
     `Name: ${name}`,
     `Email: ${email}`,
     `Company: ${organisation || '—'}`,
+    `Service: ${service?.title ?? 'General enquiry'}`,
     '',
     message,
   ].join('\n');

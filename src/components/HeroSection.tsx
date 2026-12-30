@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 
 export default function HeroSection() {
   return (
@@ -13,8 +14,8 @@ export default function HeroSection() {
           optimization, and reliable outsourcing solutions.
         </p>
         <div className="hero-actions">
-          <a className="button button-primary" href="#contact">Get Started <ArrowUpRight size={20} aria-hidden /></a>
-          <a className="text-link" href="#services">Learn More <ArrowDownRight size={19} aria-hidden /></a>
+          <Link className="button button-primary" href="/contact">Get Started <ArrowUpRight size={20} aria-hidden /></Link>
+          <Link className="text-link" href="/services">Explore Services <ArrowUpRight size={19} aria-hidden /></Link>
         </div>
         <ul className="hero-values" aria-label="Our values">
           <li>Proficient</li>

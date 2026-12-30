@@ -4,10 +4,16 @@ import { useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { company } from '@/lib/company';
 import { enquiryLimits } from '@/lib/enquiries';
+import { serviceCatalog, type ServiceSlug } from '@/lib/service-catalog';
 
 type Feedback = { type: 'success' | 'error'; message: string };
 
-export default function EnquiryForm({ available }: { available: boolean }) {
+export default function EnquiryForm({
+  available, initialService,
+}: {
+  available: boolean;
+  initialService?: ServiceSlug;
+}) {
   const request = useRef<{ body: string; key: string } | null>(null);
   const inFlight = useRef(false);
   const [pending, setPending] = useState(false);
@@ -78,6 +84,13 @@ export default function EnquiryForm({ available }: { available: boolean }) {
           <label className="form-full">
             Company Name <span className="optional">(optional)</span>
             <input name="company" autoComplete="organization" maxLength={enquiryLimits.company} />
+          </label>
+          <label className="form-full">
+            Service
+            <select name="service" defaultValue={initialService ?? ''}>
+              <option value="">General enquiry</option>
+              {serviceCatalog.map(({ slug, title }) => <option key={slug} value={slug}>{title}</option>)}
+            </select>
           </label>
           <label className="form-full">
             Message <span aria-hidden>*</span>

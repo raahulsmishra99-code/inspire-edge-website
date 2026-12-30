@@ -1,14 +1,19 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { company } from '@/lib/company';
+import type { ServiceSlug } from '@/lib/service-catalog';
 import EnquiryForm from './EnquiryForm';
 
-export default function ContactSection({ available }: { available: boolean }) {
+export default function ContactSection({
+  available, initialService,
+}: {
+  available: boolean;
+  initialService?: ServiceSlug;
+}) {
   return (
     <section id="contact" className="contact section" aria-labelledby="contact-title">
       <div className="wrap contact-grid">
         <div className="section-copy">
-          <h2 id="contact-title" className="section-title">Get in <em>Touch</em></h2>
-          <p>Ready to transform your business with comprehensive solutions? Let&apos;s discuss how we can help you achieve your goals through our diverse service offerings.</p>
+          <h2 id="contact-title" className="section-title">Contact <em>details</em></h2>
           <address className="contact-details">
             <a href={company.phoneHref}>
               <Phone size={19} aria-hidden />
@@ -28,7 +33,7 @@ export default function ContactSection({ available }: { available: boolean }) {
             </div>
           </address>
         </div>
-        <EnquiryForm available={available} />
+        <EnquiryForm key={initialService ?? 'general'} available={available} initialService={initialService} />
       </div>
     </section>
   );
