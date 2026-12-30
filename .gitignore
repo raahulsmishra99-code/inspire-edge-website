@@ -9,6 +9,8 @@
 # staging files
 /.next-cache/
 
-# env files
-.env.local
-.env.*.local
+# local configuration and generated compiler state
+.env*
+!.env.example
+.vercel/
+*.tsbuildinfo
